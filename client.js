@@ -41,27 +41,72 @@ window.__ModuleLoader__.load({
       select: 'dsh-tree_select',
       branchChip: 'dsh-tree_branchChip',
       summary: 'dsh-tree_summary',
+      time: 'dsh-tree_time',
     }
 
     /** Upstream stylesheet, copied verbatim. */
-    const CSS = "/* Inline /fork menus portal immediately after their native Session row. The\n   host is layout-transparent so the menu participates directly in the native\n   session-list flow instead of creating a separate dock. */\n.dsh-tree_host {\n  display: contents;\n}\n\n.dsh-tree_menu {\n  margin: 0;\n  padding: 2px 3px 6px 18px;\n  list-style: none;\n}\n\n/* One branch row: connector cells carry both the tree rails and the depth\n   indentation, so indentation never exists without its connector line. */\n.dsh-tree_row {\n  display: flex;\n  align-items: stretch;\n  width: 100%;\n  min-width: 0;\n  min-height: 36px;\n  margin: 0;\n  border-radius: 7px;\n  color: inherit;\n  list-style: none;\n}\n.dsh-tree_row:hover { background: var(--dsw-alias-interactive-bg-hover); }\n.dsh-tree_rowCurrent {\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent);\n  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dsw-alias-state-business-primary) 34%, transparent);\n}\n\n.dsh-tree_cell {\n  position: relative;\n  flex: none;\n  width: 14px;\n}\n/* Vertical rail segment: an ancestor level whose siblings continue below. */\n.dsh-tree_cellRail::before {\n  content: '';\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 6px;\n  border-left: 1px solid var(--dsw-alias-border-l3, var(--dsw-alias-border-l2));\n}\n/* Elbow into this row: drops from the parent above, then turns to the node.\n   The last child stops the rail at the turn; older siblings rail on. */\n.dsh-tree_cellElbow::before {\n  content: '';\n  position: absolute;\n  top: 0;\n  bottom: 50%;\n  left: 6px;\n  border-left: 1px solid var(--dsw-alias-border-l3, var(--dsw-alias-border-l2));\n}\n.dsh-tree_cellElbow:not(.dsh-tree_cellElbowLast)::before { bottom: 0; }\n.dsh-tree_cellElbow::after {\n  content: '';\n  position: absolute;\n  top: 50%;\n  left: 6px;\n  width: 8px;\n  border-top: 1px solid var(--dsw-alias-border-l3, var(--dsw-alias-border-l2));\n}\n.dsh-tree_expander,\n.dsh-tree_expanderPlaceholder {\n  align-self: center;\n  flex: none;\n  width: 18px;\n  height: 18px;\n  padding: 0;\n  border: 0;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n}\n.dsh-tree_expander {\n  display: grid;\n  place-items: center;\n  cursor: pointer;\n}\n.dsh-tree_expander svg {\n  width: 10px;\n  height: 10px;\n  transition: transform .16s ease;\n}\n.dsh-tree_expander[aria-expanded='true'] svg { transform: rotate(90deg); }\n.dsh-tree_expander:hover { background: var(--dsw-alias-interactive-bg-hover); }\n.dsh-tree_expander:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: -2px; }\n\n.dsh-tree_select {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  justify-content: center;\n  gap: 1px;\n  min-width: 0;\n  padding: 4px;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n.dsh-tree_select:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: -2px; }\n.dsh-tree_select:disabled { cursor: wait; opacity: .6; }\n\n.dsh-tree_forkBadge {\n  flex: none;\n  color: var(--dsw-alias-state-business-primary);\n  font-size: 10px;\n  line-height: 14px;\n}\n.dsh-tree_branchChip {\n  flex: none;\n  overflow: hidden;\n  max-width: 96px;\n  padding: 0 4px;\n  border-radius: 3px;\n  font-size: 10px;\n  line-height: 14px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.dsh-tree_branchChip {\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 14%, transparent);\n  color: var(--dsw-alias-state-business-primary);\n}\n.dsh-tree_runningDot {\n  flex: none;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--dsw-alias-state-business-primary);\n  animation: branch-menu-pulse 1.4s ease-in-out infinite;\n}\n@keyframes branch-menu-pulse {\n  0%, 100% { opacity: .35; }\n  50% { opacity: 1; }\n}\n.dsh-tree_summary {\n  display: block;\n  overflow: hidden;\n  min-width: 0;\n  width: 100%;\n  color: var(--dsw-alias-label-primary);\n  font-size: 12px;\n  line-height: 17px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .dsh-tree_expander svg { transition: none; }\n  .dsh-tree_runningDot { animation: none; }\n}\n\n.dsh-tree_chipSlot{display:inline-flex;align-items:center;flex:none;margin-inline-start:auto;padding-inline-start:6px}\n.dsh-tree_inlineChip{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:4px;flex:none;padding:1px 6px;border-radius:999px;font:inherit;font-size:11px;line-height:16px;color:var(--dsw-alias-label-secondary,#8a8a8a);background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.12));cursor:pointer;-webkit-user-select:none;user-select:none}\n.dsh-tree_inlineChip:hover{color:var(--dsw-alias-label-primary,#3c3c3c)}\n.dsh-tree_inlineChip svg{width:10px;height:10px;transition:transform .12s ease}\n.dsh-tree_inlineChip[aria-expanded=\"true\"] svg{transform:rotate(90deg)}\n.dsh-tree_row{min-height:32px;border-radius:var(--dsw-radius-md)}\n.dsh-tree_row .dsh-tree_select{flex-direction:row;align-items:center;justify-content:flex-start;gap:0;height:32px;padding:0 8px 0 4px}\n.dsh-tree_row .dsh-tree_rowToggle{align-self:center;margin-inline:2px 8px}\n.dsh-tree_gutterSpinner{position:absolute;top:50%;left:0;transform:translateY(-50%);color:var(--dsw-alias-label-tertiary)}\n.dsh-tree_row .dsh-tree_summary{flex:1 1 auto;width:auto;min-width:0;margin:0 4px 0 4px;font-size:14px;line-height:20px;color:var(--dsw-alias-label-primary)}\n.dsh-tree_rowCurrent{background:var(--dsw-alias-interactive-bg-hover);box-shadow:none}\n.dsh-tree_row .dsh-tree_branchChip{flex:none;margin-inline-start:6px;font-size:10px;line-height:16px}\n.dsh-tree_spinnerMotion{transform-origin:center;animation:dsh-tree-state-spin 1.5s linear infinite}\n.dsh-tree_spinnerTrack,.dsh-tree_spinnerArc{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}\n.dsh-tree_spinnerTrack{opacity:.25}\n.dsh-tree_spinnerArc{stroke-dasharray:12 150;animation:dsh-tree-state-dash 1.5s ease-in-out infinite}\n@keyframes dsh-tree-state-spin{to{transform:rotate(360deg)}}\n@keyframes dsh-tree-state-dash{0%{stroke-dasharray:12 150;stroke-dashoffset:0}50%{stroke-dasharray:24 150;stroke-dashoffset:-6}100%{stroke-dasharray:12 150;stroke-dashoffset:0}}\n@media (prefers-reduced-motion:reduce){.dsh-tree_spinnerMotion,.dsh-tree_spinnerArc{animation:none}.dsh-tree_spinnerArc{stroke-dasharray:18 150;stroke-dashoffset:-3}}\n/* Layout: the menu adds no padding; rows copy the native pill geometry (a\n   transparent inline border + background-clip: padding-box) so the fill lines\n   up with a native row without measuring anything. */\n.dsh-tree_menu{padding:0;margin:0;--dsh-tree-row-gap:4px}\n.dsh-tree_menu > .dsh-tree_row{box-sizing:border-box !important;border-inline:var(--dsh-sidebar-paint-inset,3px) solid transparent !important;background-clip:padding-box !important;margin-inline:0 !important}\n.dsh-tree_row::before{content:'';flex:none;width:15px}\n/* One uniform row gap, the same above the first child and between siblings. */\n.dsh-tree_menu .dsh-tree_row{margin-block:var(--dsh-tree-row-gap)}\n/* Connectors only extend upward into the gap above their own row, so adjacent\n   segments meet end to end and never overlap. */\n.dsh-tree_cellRail::before{top:calc(-1 * var(--dsh-tree-row-gap));bottom:0}\n.dsh-tree_cellElbow::before{top:calc(-1 * var(--dsh-tree-row-gap));bottom:50%}\n.dsh-tree_cellElbow:not(.dsh-tree_cellElbowLast)::before{bottom:0}\n.dsh-tree_liteSeat{display:none}\n.dsh-tree_foldHint{margin-inline-start:6px;padding:0 4px;border-radius:3px;font-size:10px;line-height:14px;color:var(--dsw-alias-label-tertiary);background:var(--dsw-alias-interactive-bg-hover)}\n.dsh-tree_rowDetached .dsh-tree_summary{color:var(--dsw-alias-label-secondary)}\n.dsh-tree_renameInput{flex:1 1 auto;min-width:0;margin:0 4px;padding:0 2px;border:0;border-bottom:1px solid var(--dsw-alias-state-business-primary);background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:14px;line-height:20px;outline:none}";
+    const CSS = "/* Inline /fork menus portal immediately after their native Session row. The\n   host is layout-transparent so the menu participates directly in the native\n   session-list flow instead of creating a separate dock. */\n.dsh-tree_host {\n  display: contents;\n}\n\n.dsh-tree_menu {\n  margin: 0;\n  padding: 2px 3px 6px 18px;\n  list-style: none;\n}\n\n/* One branch row: connector cells carry both the tree rails and the depth\n   indentation, so indentation never exists without its connector line. */\n.dsh-tree_row {\n  display: flex;\n  align-items: stretch;\n  width: 100%;\n  min-width: 0;\n  min-height: 36px;\n  margin: 0;\n  border-radius: 7px;\n  color: inherit;\n  list-style: none;\n}\n.dsh-tree_row:hover { background: var(--dsw-alias-interactive-bg-hover); }\n.dsh-tree_rowCurrent {\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent);\n  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dsw-alias-state-business-primary) 34%, transparent);\n}\n\n.dsh-tree_cell {\n  position: relative;\n  flex: none;\n  width: 14px;\n}\n/* Vertical rail segment: an ancestor level whose siblings continue below. */\n.dsh-tree_cellRail::before {\n  content: '';\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 6px;\n  border-left: 1px solid var(--dsw-alias-border-l3, var(--dsw-alias-border-l2));\n}\n/* Elbow into this row: drops from the parent above, then turns to the node.\n   The last child stops the rail at the turn; older siblings rail on. */\n.dsh-tree_cellElbow::before {\n  content: '';\n  position: absolute;\n  top: 0;\n  bottom: 50%;\n  left: 6px;\n  border-left: 1px solid var(--dsw-alias-border-l3, var(--dsw-alias-border-l2));\n}\n.dsh-tree_cellElbow:not(.dsh-tree_cellElbowLast)::before { bottom: 0; }\n.dsh-tree_cellElbow::after {\n  content: '';\n  position: absolute;\n  top: 50%;\n  left: 6px;\n  width: 8px;\n  border-top: 1px solid var(--dsw-alias-border-l3, var(--dsw-alias-border-l2));\n}\n.dsh-tree_expander,\n.dsh-tree_expanderPlaceholder {\n  align-self: center;\n  flex: none;\n  width: 18px;\n  height: 18px;\n  padding: 0;\n  border: 0;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n}\n.dsh-tree_expander {\n  display: grid;\n  place-items: center;\n  cursor: pointer;\n}\n.dsh-tree_expander svg {\n  width: 10px;\n  height: 10px;\n  transition: transform .16s ease;\n}\n.dsh-tree_expander[aria-expanded='true'] svg { transform: rotate(90deg); }\n.dsh-tree_expander:hover { background: var(--dsw-alias-interactive-bg-hover); }\n.dsh-tree_expander:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: -2px; }\n\n.dsh-tree_select {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  justify-content: center;\n  gap: 1px;\n  min-width: 0;\n  padding: 4px;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n.dsh-tree_select:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: -2px; }\n.dsh-tree_select:disabled { cursor: wait; opacity: .6; }\n\n.dsh-tree_forkBadge {\n  flex: none;\n  color: var(--dsw-alias-state-business-primary);\n  font-size: 10px;\n  line-height: 14px;\n}\n.dsh-tree_branchChip {\n  flex: none;\n  overflow: hidden;\n  max-width: 96px;\n  padding: 0 4px;\n  border-radius: 3px;\n  font-size: 10px;\n  line-height: 14px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.dsh-tree_branchChip {\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 14%, transparent);\n  color: var(--dsw-alias-state-business-primary);\n}\n.dsh-tree_runningDot {\n  flex: none;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--dsw-alias-state-business-primary);\n  animation: branch-menu-pulse 1.4s ease-in-out infinite;\n}\n@keyframes branch-menu-pulse {\n  0%, 100% { opacity: .35; }\n  50% { opacity: 1; }\n}\n.dsh-tree_summary {\n  display: block;\n  overflow: hidden;\n  min-width: 0;\n  width: 100%;\n  color: var(--dsw-alias-label-primary);\n  font-size: 12px;\n  line-height: 17px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .dsh-tree_expander svg { transition: none; }\n  .dsh-tree_runningDot { animation: none; }\n}\n\n.dsh-tree_chipSlot{display:inline-flex;align-items:center;flex:none;margin-inline-start:auto;padding-inline-start:6px}\n.dsh-tree_inlineChip{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:4px;flex:none;padding:1px 6px;border-radius:999px;font:inherit;font-size:11px;line-height:16px;color:var(--dsw-alias-label-secondary,#8a8a8a);background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.12));cursor:pointer;-webkit-user-select:none;user-select:none}\n.dsh-tree_inlineChip:hover{color:var(--dsw-alias-label-primary,#3c3c3c)}\n.dsh-tree_inlineChip svg{width:10px;height:10px;transition:transform .12s ease}\n.dsh-tree_inlineChip[aria-expanded=\"true\"] svg{transform:rotate(90deg)}\n.dsh-tree_row{min-height:32px;border-radius:var(--dsw-radius-md)}\n.dsh-tree_row .dsh-tree_select{flex-direction:row;align-items:center;justify-content:flex-start;gap:0;height:32px;padding:0 8px 0 4px}\n/* Native rows keep 6px between the stamp and the trailing control (the chip\n   wrapper padding) minus the stamp 1px overlap. A row that ends in the fold chip\n   therefore takes 4px less trailing padding, so the stamp lands on the same x as\n   the native row. */\n.dsh-tree_row .dsh-tree_select.dsh-tree_selectTrailing{padding-inline-end:4px}\n.dsh-tree_row .dsh-tree_rowToggle{align-self:center;margin-inline:2px 8px}\n.dsh-tree_gutterSpinner{position:absolute;top:50%;left:0;transform:translateY(-50%);color:var(--dsw-alias-label-tertiary)}\n.dsh-tree_row .dsh-tree_summary{flex:1 1 auto;width:auto;min-width:0;margin:0 4px 0 4px;font-size:14px;line-height:20px;color:var(--dsw-alias-label-primary)}\n.dsh-tree_rowCurrent{background:var(--dsw-alias-interactive-bg-hover);box-shadow:none}\n.dsh-tree_row .dsh-tree_branchChip{flex:none;margin-inline-start:6px;font-size:10px;line-height:16px}\n.dsh-tree_spinnerMotion{transform-origin:center;animation:dsh-tree-state-spin 1.5s linear infinite}\n.dsh-tree_spinnerTrack,.dsh-tree_spinnerArc{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}\n.dsh-tree_spinnerTrack{opacity:.25}\n.dsh-tree_spinnerArc{stroke-dasharray:12 150;animation:dsh-tree-state-dash 1.5s ease-in-out infinite}\n@keyframes dsh-tree-state-spin{to{transform:rotate(360deg)}}\n@keyframes dsh-tree-state-dash{0%{stroke-dasharray:12 150;stroke-dashoffset:0}50%{stroke-dasharray:24 150;stroke-dashoffset:-6}100%{stroke-dasharray:12 150;stroke-dashoffset:0}}\n@media (prefers-reduced-motion:reduce){.dsh-tree_spinnerMotion,.dsh-tree_spinnerArc{animation:none}.dsh-tree_spinnerArc{stroke-dasharray:18 150;stroke-dashoffset:-3}}\n/* Layout: the menu adds no padding; rows copy the native pill geometry (a\n   transparent inline border + background-clip: padding-box) so the fill lines\n   up with a native row without measuring anything. */\n.dsh-tree_menu{padding:0;margin:0;--dsh-tree-row-gap:4px}\n.dsh-tree_menu > .dsh-tree_row{box-sizing:border-box !important;border-inline:var(--dsh-sidebar-paint-inset,3px) solid transparent !important;background-clip:padding-box !important;margin-inline:0 !important}\n.dsh-tree_row::before{content:'';flex:none;width:15px}\n/* One uniform row gap, the same above the first child and between siblings. */\n.dsh-tree_menu .dsh-tree_row{margin-block:var(--dsh-tree-row-gap)}\n/* Connectors only extend upward into the gap above their own row, so adjacent\n   segments meet end to end and never overlap. */\n.dsh-tree_cellRail::before{top:calc(-1 * var(--dsh-tree-row-gap));bottom:0}\n.dsh-tree_cellElbow::before{top:calc(-1 * var(--dsh-tree-row-gap));bottom:50%}\n.dsh-tree_cellElbow:not(.dsh-tree_cellElbowLast)::before{bottom:0}\n.dsh-tree_liteSeat{display:none}\n.dsh-tree_foldHint{margin-inline-start:6px;padding:0 4px;border-radius:3px;font-size:10px;line-height:14px;color:var(--dsw-alias-label-tertiary);background:var(--dsw-alias-interactive-bg-hover)}\n.dsh-tree_rowDetached .dsh-tree_summary{color:var(--dsw-alias-label-secondary)}\n.dsh-tree_renameInput{flex:1 1 auto;min-width:0;margin:0 4px;padding:0 2px;border:0;border-bottom:1px solid var(--dsw-alias-state-business-primary);background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:14px;line-height:20px;outline:none}\n/* Resting timestamp: the native row's .time metric (10px/16px, tertiary) so an\n   inline row reads exactly like an official one. Sits between the title and the\n   fold toggle; the toggle keeps its own 8px trailing margin. */\n.dsh-tree_time{flex:none;margin-inline-start:6px;margin-inline-end:-1px;color:var(--dsw-alias-label-tertiary);font-size:10px;line-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums}\n/* Fork action in the stamp slot: the native row swaps its resting stamp for the\n   row actions on hover, so the branch row swaps the stamp for one icon button\n   with the same 24px box / tertiary color / 14px glyph as the official action. */\n.dsh-tree_forkButton{display:none;align-self:center;flex:none;place-items:center;width:24px;height:24px;margin-inline:2px;padding:0;border:0;border-radius:var(--dsw-radius-xs);background:transparent;color:var(--dsw-alias-label-tertiary);cursor:pointer}\n.dsh-tree_forkButton svg{width:14px;height:14px}\n.dsh-tree_forkButton:hover{color:var(--dsw-alias-label-primary)}\n.dsh-tree_forkButton:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary);outline-offset:-2px}\n.dsh-tree_row:hover .dsh-tree_forkButton{display:grid}\n.dsh-tree_row:hover .dsh-tree_time{display:none}\nhtml[data-input-modality=\"keyboard\"] .dsh-tree_row:focus-within .dsh-tree_forkButton{display:grid}\nhtml[data-input-modality=\"keyboard\"] .dsh-tree_row:focus-within .dsh-tree_time{display:none}\n@media (hover:none){.dsh-tree_forkButton{display:grid}.dsh-tree_time{display:none}}";
 
     /** Copy for the interactive labels. */
     const COPY = {
       fold: '收起分支',
       unfold: '展开分支',
       open: '打开会话',
+      fork: '分叉会话',
       menuLabel: ' 的分支',
     }
 
+    /**
+     * Compact relative-time buckets, mirroring `relativeTime` in
+     * `@deepseek-ai/dsh-client-ui-primitives` (the helper the native row calls):
+     * <1min now, <1h minutes, <1d hours, <30d days, <1y months, else years.
+     * @param updatedAt - Session last-modified timestamp.
+     * @param now - render clock.
+     * @returns the bucket name and its whole-unit count.
+     */
+    function relativeBucket(updatedAt, now) {
+      const delta = Math.max(0, now - updatedAt)
+      if (delta < 60_000) return { unit: 'now', n: 0 }
+      if (delta < 3_600_000) return { unit: 'minutes', n: Math.floor(delta / 60_000) }
+      if (delta < 86_400_000) return { unit: 'hours', n: Math.floor(delta / 3_600_000) }
+      if (delta < 2_592_000_000) return { unit: 'days', n: Math.floor(delta / 86_400_000) }
+      if (delta < 31_536_000_000) return { unit: 'months', n: Math.floor(delta / 2_592_000_000) }
+      return { unit: 'years', n: Math.floor(delta / 31_536_000_000) }
+    }
+
+    /** Chinese wording fallback, copied from the official zh dictionary. */
+    const TIME_FALLBACK = {
+      now: () => '刚刚',
+      minutes: (n) => n + '分钟',
+      hours: (n) => n + '小时',
+      days: (n) => n + '天',
+      months: (n) => n + '个月',
+      years: (n) => n + '年',
+    }
+
+    /** Stable empty locale snapshot, used until the locale service exists. */
+    const EMPTY_LOCALE_STATE = { active: 'zh', locales: [], revision: 0 }
+    const EMPTY_LOCALE_SNAPSHOT = () => EMPTY_LOCALE_STATE
+
     /** Stable empty child list. */
     const NO_CHILDREN = []
+    /** Stable empty id list. */
+    const NO_IDS = []
+    /** Stable empty archive set. */
+    const EMPTY_ARCHIVED = new Set()
     /** One-shot geometry report, so a mismatch can be diagnosed from the console. */
     let geometryLogged = false
     /** Store fallbacks for a missing injected store. */
     const NOOP_SUBSCRIBE = () => () => {}
     const EMPTY_LIST_STATE = { ids: [], byId: {}, projectionsBySession: {} }
     const EMPTY_STATE_SNAPSHOT = () => EMPTY_LIST_STATE
+    /**
+     * Stable empty Workspace projection. Archive membership is not part of the
+     * Session catalog (`ctx.sessions.list`), so the tree reads it from the
+     * Workspace list instead and needs a fallback before that service exists.
+     */
+    const EMPTY_WORKSPACE_STATE = { archivedSessionIds: NO_IDS }
+    const EMPTY_WORKSPACE_SNAPSHOT = () => EMPTY_WORKSPACE_STATE
 
     /** Install the upstream stylesheet once per document. */
     function installStyles() {
@@ -347,6 +392,51 @@ window.__ModuleLoader__.load({
       return { roots, children, rows, size: rows.size }
     }
 
+    /**
+     * Children of one row that survive archival pruning.
+     * @param forest - catalog forest.
+     * @param parentId - source Session.
+     * @param pruned - ids the tree must not draw.
+     * @returns the drawable children, in the forest's own order.
+     */
+    function visibleChildren(forest, parentId, pruned) {
+      const children = forest.children.get(parentId) ?? NO_CHILDREN
+      if (pruned.size === 0) return children
+      return children.filter((row) => !pruned.has(row.id))
+    }
+
+    /**
+     * Ids the inline tree must not draw: an archived Session the native list is
+     * not showing, plus every descendant of it.
+     *
+     * The catalog keeps archived Sessions, and the native list filters them out
+     * per its own archive filter. The tree has to follow that membership, or an
+     * archived source leaves its children behind (and archiving a source shows
+     * its whole branch as an orphan group). A mounted archived row means the
+     * list is displaying archives right now, so that Session and its branch stay
+     * visible with it.
+     * @param forest - catalog forest.
+     * @param archived - archived Session ids from the Workspace projection.
+     * @returns ids to hide, including their descendants.
+     */
+    function prunedSessionIds(forest, archived) {
+      const pruned = new Set()
+      if (archived.size === 0) return pruned
+      for (const row of forest.rows.values()) {
+        if (!archived.has(row.id) || pruned.has(row.id)) continue
+        const element = rowElements.get(row.id)
+        if (element !== undefined && element.isConnected) continue
+        const stack = [row.id]
+        while (stack.length > 0) {
+          const id = stack.pop()
+          if (pruned.has(id)) continue
+          pruned.add(id)
+          for (const child of forest.children.get(id) ?? NO_CHILDREN) stack.push(child.id)
+        }
+      }
+      return pruned
+    }
+
     /** The Session the layout currently shows. */
     function currentSessionId(state) {
       const byId = state?.byId ?? {}
@@ -376,6 +466,16 @@ window.__ModuleLoader__.load({
           strokeLinejoin: 'round',
         }),
       })
+    }
+
+    /** Fork action glyph: the official branch icon from the app's SVG sprite. */
+    function ForkIcon() {
+      return h('svg', {
+        width: 14,
+        height: 14,
+        'data-icon': 'dsw-icon-branch-outline-regular',
+        'aria-hidden': 'true',
+      }, h('use', { href: '#dsw-icon-branch-outline-regular' }))
     }
 
     /** Running marker drawn on the row's tree node, as upstream draws it. */
@@ -442,6 +542,9 @@ window.__ModuleLoader__.load({
       const { root, onOpen, onRename } = props
       const [editing, setEditing] = React.useState(false)
       const [draft, setDraft] = React.useState('')
+      const time = root.updatedAt > 0 && typeof props.timeText === 'function'
+        ? props.timeText(root.updatedAt, props.now)
+        : ''
       const commit = () => {
         const next = draft.trim()
         setEditing(false)
@@ -492,17 +595,22 @@ window.__ModuleLoader__.load({
               },
             })
             : h('span', { className: CLS.summary }, root.title),
+          time === '' ? null : h('span', { className: CLS.time }, time),
           h('span', { className: 'dsh-tree_foldHint' }, '已折叠')))
     }
 
     /** One branch row: upstream markup, upstream classes, inline title rename. */
     function BranchRow(props) {
-      const { row, isLast, railContinues, childCount, current, expanded, onToggle, onOpen, onRename } = props
+      const { row, isLast, railContinues, childCount, current, expanded, onToggle, onOpen, onRename, onFork } = props
       const [editing, setEditing] = React.useState(false)
       const [draft, setDraft] = React.useState('')
       const clickTimer = React.useRef(null)
       React.useEffect(() => () => window.clearTimeout(clickTimer.current), [])
       const label = expanded ? COPY.fold : COPY.unfold
+      /* Last-modified stamp in the same wording the native row uses. */
+      const time = row.updatedAt > 0 && typeof props.timeText === 'function'
+        ? props.timeText(row.updatedAt, props.now)
+        : ''
       const beginEdit = () => {
         window.clearTimeout(clickTimer.current)
         setDraft(row.title)
@@ -530,7 +638,7 @@ window.__ModuleLoader__.load({
         }, row.running ? h(GutterSpinner) : null),
         h('button', {
           type: 'button',
-          className: CLS.select,
+          className: childCount > 0 ? CLS.select + ' dsh-tree_selectTrailing' : CLS.select,
           'aria-label': COPY.open + ' - ' + row.title,
           'aria-current': current ? 'true' : undefined,
           title: row.title,
@@ -569,7 +677,26 @@ window.__ModuleLoader__.load({
               },
             })
             : h('span', { className: CLS.summary }, row.title),
-          row.branch === undefined ? null : h('span', { className: CLS.branchChip }, row.branch)),
+          row.branch === undefined ? null : h('span', { className: CLS.branchChip }, row.branch),
+          editing || time === '' ? null : h('span', { className: CLS.time }, time)),
+        h('button', {
+          type: 'button',
+          className: 'dsh-tree_forkButton',
+          'aria-label': COPY.fork + ' - ' + row.title,
+          title: COPY.fork,
+          onClick: (event) => {
+            event.preventDefault()
+            event.stopPropagation()
+            onFork?.(row.id)
+          },
+          onPointerDown: (event) => {
+            event.stopPropagation()
+          },
+          onDoubleClick: (event) => {
+            event.preventDefault()
+            event.stopPropagation()
+          },
+        }, h(ForkIcon)),
         childCount > 0 ? h('button', {
           type: 'button',
           className: 'dsh-tree_inlineChip dsh-tree_rowToggle',
@@ -586,11 +713,11 @@ window.__ModuleLoader__.load({
 
     /** Rows of one menu, recursively, with rail state for each depth. */
     function branchRows(parentId, forest, railContinues, depth, props) {
-      const children = forest.children.get(parentId) ?? NO_CHILDREN
+      const children = visibleChildren(forest, parentId, props.pruned)
       const out = []
       children.forEach((row, index) => {
         const isLast = index === children.length - 1
-        const kids = forest.children.get(row.id) ?? NO_CHILDREN
+        const kids = visibleChildren(forest, row.id, props.pruned)
         out.push(h(BranchRow, {
           key: row.id,
           row,
@@ -604,6 +731,9 @@ window.__ModuleLoader__.load({
           onOpen: props.onOpen,
           onRename: props.onRename,
           branch: props.lineage.get(row.id)?.branch,
+          now: props.now,
+          timeText: props.timeText,
+          onFork: props.onFork,
         }))
         if (kids.length > 0 && !collapsedIds.has(row.id)) {
           out.push(...branchRows(row.id, forest, [...railContinues, !isLast], depth + 1, props))
@@ -687,24 +817,60 @@ window.__ModuleLoader__.load({
       const subscribe = typeof store?.subscribe === 'function' ? store.subscribe : NOOP_SUBSCRIBE
       const getSnapshot = typeof store?.getSnapshot === 'function' ? store.getSnapshot : EMPTY_STATE_SNAPSHOT
       const state = useSyncExternalStore(subscribe, getSnapshot, getSnapshot)
+      const archiveStore = props.archiveStore
+      const subscribeArchive = typeof archiveStore?.subscribe === 'function' ? archiveStore.subscribe : NOOP_SUBSCRIBE
+      const getArchiveSnapshot = typeof archiveStore?.getSnapshot === 'function' ? archiveStore.getSnapshot : EMPTY_WORKSPACE_SNAPSHOT
+      const workspaceState = useSyncExternalStore(subscribeArchive, getArchiveSnapshot, getArchiveSnapshot)
       const lineageRev = useSyncExternalStore(subscribeLineage, lineageSnapshot, lineageSnapshot)
       const rowRev = useSyncExternalStore(subscribeRowElements, rowElementSnapshot, rowElementSnapshot)
       const collapsedRev = useSyncExternalStore(subscribeCollapsed, collapsedSnapshot, collapsedSnapshot)
+      // Re-render on a language switch so the time stamps follow the active
+      // dictionary; the value itself is not read.
+      const localeStore = props.localeStore
+      const subscribeLocale = typeof localeStore?.subscribe === 'function' ? localeStore.subscribe : NOOP_SUBSCRIBE
+      const getLocaleSnapshot = typeof localeStore?.getSnapshot === 'function' ? localeStore.getSnapshot : EMPTY_LOCALE_SNAPSHOT
+      useSyncExternalStore(subscribeLocale, getLocaleSnapshot, getLocaleSnapshot)
       const forest = useMemo(() => buildForest(state, readLineage()), [state, lineageRev])
       const currentId = useMemo(() => currentSessionId(state), [state])
+      const archived = useMemo(() => {
+        const ids = Array.isArray(workspaceState?.archivedSessionIds) ? workspaceState.archivedSessionIds : NO_IDS
+        return ids.length === 0 ? EMPTY_ARCHIVED : new Set(ids)
+      }, [workspaceState])
+      // Archive membership changes what is drawable; row presence tells whether the
+      // native list is currently showing archives, so the row revision is a real input.
+      const pruned = useMemo(() => {
+        void rowRev
+        return prunedSessionIds(forest, archived)
+      }, [forest, archived, rowRev])
       const menus = React.useRef(new Map())
       const detachedRoots = React.useRef(new Set())
       const chips = React.useRef(new Map())
       const hidden = React.useRef(new Map())
       const [, setTick] = React.useState(0)
+      // Re-render trigger for the relative stamps. The stamp clock itself is read
+      // during render (like the native row does), so a render is always fresh; the
+      // interval only keeps the labels honest while the catalog is quiet.
+      const [, setClockTick] = React.useState(0)
+      const now = Date.now()
+
+      React.useEffect(() => {
+        const timer = window.setInterval(() => setClockTick((tick) => tick + 1), 30_000)
+        return () => window.clearInterval(timer)
+      }, [])
 
       React.useEffect(() => {
         const keep = new Set()
         const wanted = new Set()
         detachedRoots.current = new Set()
 
+        // Archived branches the list is not showing: their rows stay unmounted
+        // (and any descendants the filter still renders must disappear with them),
+        // so hide the subtree instead of drawing an orphan group.
+        for (const id of pruned) wanted.add(id)
+
         for (const root of forest.roots) {
-          const children = forest.children.get(root.id) ?? NO_CHILDREN
+          if (pruned.has(root.id)) continue
+          const children = visibleChildren(forest, root.id, pruned)
           if (children.length === 0) continue
           const rootRow = rowElements.get(root.id)
           const source = rootRow !== undefined && rootRow.isConnected ? rootRow : null
@@ -740,6 +906,7 @@ window.__ModuleLoader__.load({
           const stack = [...children]
           while (stack.length > 0) {
             const row = stack.pop()
+            if (pruned.has(row.id)) continue
             wanted.add(row.id)
             stack.push(...(forest.children.get(row.id) ?? NO_CHILDREN))
           }
@@ -773,8 +940,8 @@ window.__ModuleLoader__.load({
           menus.current.delete(rootId)
         }
         for (const [rootId, chip] of chips.current) {
-          const children = forest.children.get(rootId) ?? NO_CHILDREN
-          if (children.length > 0 && rowElements.get(rootId)?.isConnected === true) continue
+          const children = visibleChildren(forest, rootId, pruned)
+          if (!pruned.has(rootId) && children.length > 0 && rowElements.get(rootId)?.isConnected === true) continue
           chip.remove()
           chips.current.delete(rootId)
         }
@@ -831,7 +998,7 @@ window.__ModuleLoader__.load({
           }
         }
         setTick((tick) => tick + 1)
-      }, [forest, rowRev, collapsedRev])
+      }, [forest, rowRev, collapsedRev, pruned])
 
       React.useEffect(() => () => {
         for (const [element, previous] of hidden.current) element.style.display = previous
@@ -867,8 +1034,8 @@ window.__ModuleLoader__.load({
       const portals = []
       for (const [rootId, chip] of chips.current) {
         const group = forest.rows.get(rootId)
-        const children = forest.children.get(rootId) ?? NO_CHILDREN
-        if (group === undefined || children.length === 0) continue
+        const children = visibleChildren(forest, rootId, pruned)
+        if (group === undefined || pruned.has(rootId) || children.length === 0) continue
         portals.push(createPortal(h(BranchToggle, {
           group: { id: group.id, title: group.title, childCount: children.length },
           expanded: !collapsedIds.has(rootId),
@@ -877,10 +1044,10 @@ window.__ModuleLoader__.load({
       }
       for (const [rootId, host] of menus.current) {
         const root = forest.rows.get(rootId)
-        if (root === undefined || collapsedIds.has(rootId)) continue
+        if (root === undefined || collapsedIds.has(rootId) || pruned.has(rootId)) continue
         const detached = detachedRoots.current.has(rootId)
         const header = detached
-          ? h(DetachedHeader, { key: 'source', root, onOpen: props.openSession, onRename: props.onRename })
+          ? h(DetachedHeader, { key: 'source', root, onOpen: props.openSession, onRename: props.onRename, now, timeText: props.timeText })
           : null
         portals.push(createPortal(h('ul', {
           className: CLS.menu,
@@ -892,6 +1059,10 @@ window.__ModuleLoader__.load({
           onOpen: props.openSession,
           onRename: props.onRename,
           lineage: readLineage(),
+          pruned,
+          now,
+          timeText: props.timeText,
+          onFork: props.onFork,
         })), host, 'rows:' + rootId))
       }
       if (portals.length === 0) return null
@@ -921,6 +1092,41 @@ window.__ModuleLoader__.load({
           subscribe: rawList.subscribe.bind(rawList),
           getSnapshot: rawList.getSnapshot.bind(rawList),
         }
+        /**
+         * Archive membership lives in the Workspace projection, not in the Session
+         * catalog. Resolve that service lazily: another client plugin provides it,
+         * and its activation may trail ours by a frame.
+         */
+        const workspaceList = () => {
+          const workspaces = ctx.get('workspaces')
+          if (workspaces !== undefined && workspaces.list !== undefined) return workspaces.list
+          return ctx.get('uiWorkspace')?.workspaces?.list
+        }
+        const archiveStore = {
+          subscribe(listener) {
+            let stop = () => {}
+            let retry
+            const attach = () => {
+              const list = workspaceList()
+              if (list === undefined || typeof list.subscribe !== 'function') {
+                retry = window.setTimeout(attach, 400)
+                return
+              }
+              stop = list.subscribe(listener)
+              listener()
+            }
+            attach()
+            return () => {
+              window.clearTimeout(retry)
+              stop()
+            }
+          },
+          getSnapshot() {
+            const list = workspaceList()
+            if (list === undefined || typeof list.getSnapshot !== 'function') return EMPTY_WORKSPACE_STATE
+            return list.getSnapshot() ?? EMPTY_WORKSPACE_STATE
+          },
+        }
         const renameSession = async (sessionId, title) => {
           const next = String(title ?? '').trim()
           if (next === '') return false
@@ -939,7 +1145,71 @@ window.__ModuleLoader__.load({
             } catch {}
           }
         }
-        const injected = () => ({ store, openSession, onRename: renameSession })
+        /**
+         * Locale registry, resolved lazily: its plugin may activate after ours, and
+         * the time stamps must refresh when a dictionary or the language lands.
+         */
+        const localeStore = {
+          subscribe(listener) {
+            let stop = () => {}
+            let retry
+            const attach = () => {
+              const locale = ctx.get('locale')
+              if (locale === undefined || typeof locale.subscribe !== 'function') {
+                retry = window.setTimeout(attach, 400)
+                return
+              }
+              stop = locale.subscribe(listener)
+              listener()
+            }
+            attach()
+            return () => {
+              window.clearTimeout(retry)
+              stop()
+            }
+          },
+          getSnapshot() {
+            const locale = ctx.get('locale')
+            return locale !== undefined && typeof locale.getSnapshot === 'function'
+              ? locale.getSnapshot()
+              : EMPTY_LOCALE_STATE
+          },
+        }
+
+        /**
+         * Last-modified stamp in the native row's own vocabulary. The workspace
+         * dictionary owns `time.*` for every shipped language, so inline rows read
+         * exactly like official ones. A missing service or an unregistered
+         * dictionary falls back to the zh wording instead of leaking a key.
+         */
+        const timeText = (updatedAt, now) => {
+          const bucket = relativeBucket(updatedAt, now)
+          const locale = ctx.get('locale')
+          const t = locale !== undefined && typeof locale.bind === 'function' ? locale.bind('workspace') : undefined
+          if (typeof t !== 'function') return TIME_FALLBACK[bucket.unit](bucket.n)
+          const key = bucket.unit === 'now' ? 'time.now' : 'time.' + bucket.unit
+          const text = t(key, bucket)
+          return typeof text === 'string' && text !== '' && text !== key ? text : TIME_FALLBACK[bucket.unit](bucket.n)
+        }
+
+        /**
+         * Fork one Session exactly like the official row menu (`increaseTitle`), then
+         * record the edge ourselves: a plain fork carries no `atSeq`, so the recorder
+         * above cannot see it and the copy would land beside its source, not under it.
+         */
+        const forkSession = async (sessionId) => {
+          let childId
+          try {
+            childId = await ctx.sessions.fork({ sessionId, increaseTitle: true })
+          } catch (error) {
+            console.warn('[session-tree-lite] fork failed', error)
+            return false
+          }
+          if (typeof childId === 'string' && childId !== '') recordLineage(childId, sessionId)
+          return true
+        }
+
+        const injected = () => ({ store, archiveStore, localeStore, timeText, openSession, onRename: renameSession, onFork: forkSession })
 
         // Tabs recorded by earlier builds of this plugin can survive in the saved
         // layout after the panel was removed. Close them so the right sidebar no
@@ -989,6 +1259,8 @@ window.__ModuleLoader__.load({
         ctx.effect(() => installForkRecorder(ctx), 'session-tree-lite: fork recorder')
         try {
           window.__dshSessionForkTree = {
+            /** Build marker: compare with package.json after a plugin reload. */
+            build: '0.13.0',
             lineage: () => Object.fromEntries(readLineage()),
             revision: () => lineageRevision,
             forkWrapped: () => Object.prototype.hasOwnProperty.call(ctx.sessions, FORK_STASH),
