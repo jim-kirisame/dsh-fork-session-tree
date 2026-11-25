@@ -963,17 +963,24 @@ window.__ModuleLoader__.load({
           }, 'session-tree-lite: close stale tree tabs')
         }
 
-        // One-time import of edges recorded by the vendored 0.5.x build, whose
-        // store lived under the upstream key.
+        // One-time import of edges recorded under older keys: the upstream plugin's
+        // store, and the key this plugin used before it was renamed.
         try {
-          const raw = window.localStorage.getItem('session-tree.forkLineage.v1')
-          if (raw !== null) {
+          const sources = [
+            { key: 'session-tree.forkLineage.v1', shape: 'entries' },
+            { key: 'dsh-session-tree-lite/lineage/v1', shape: 'map' },
+          ]
+          for (const source of sources) {
+            const raw = window.localStorage.getItem(source.key)
+            if (raw === null) continue
             const parsed = JSON.parse(raw)
-            const entries = Array.isArray(parsed?.entries) ? parsed.entries : []
-            for (const entry of entries) {
-              if (typeof entry?.childId !== 'string' || typeof entry?.parentId !== 'string') continue
-              if (readLineage().has(entry.childId)) continue
-              recordLineage(entry.childId, entry.parentId, undefined)
+            const edges = source.shape === 'entries'
+              ? (Array.isArray(parsed?.entries) ? parsed.entries.map((entry) => [entry?.childId, entry]) : [])
+              : Object.entries(parsed ?? {})
+            for (const [childId, value] of edges) {
+              if (typeof childId !== 'string' || typeof value?.parentId !== 'string') continue
+              if (readLineage().has(childId)) continue
+              recordLineage(childId, value.parentId, typeof value.atSeq === 'number' ? value.atSeq : undefined)
             }
           }
         } catch {}
