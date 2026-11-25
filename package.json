@@ -1,0 +1,30 @@
+{
+  "name": "dsh-session-tree-lite",
+  "version": "0.10.4",
+  "private": true,
+  "type": "module",
+  "description": "Inline branch menu for the DeepSeek Harness left Session list: our own overlay wiring plus the styles and row shape from our own patch set. No right panel, no vendored upstream modules, no session-log writes.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}

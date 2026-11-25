@@ -1,0 +1,6 @@
+# dsh-session-tree-lite：只读会话树（右侧栏 tab）。
+# 只读 Harness 的会话目录（ctx.sessions.list），不向任何会话日志追加事件，
+# 不改写模型可见上下文，不注册工具或命令。
+- insert:
+    - id: dsh-session-tree-lite
+      name: 'dsh-session-tree-lite'
