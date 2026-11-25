@@ -34,6 +34,13 @@ gutter 运行光环）和它们对应的行结构。上游插件的模块代码�
 hover/选中底色比父行窄一截。改为菜单 `padding-left:0` + 行内 `::before` 18px 占位，
 缩进只发生在行内，底色始终占满整行宽度。
 
+## 重命名标题
+
+- 双击分支行标题（或「已折叠」源行标题）→ 行内输入框；
+- `Enter` 提交、`Esc` 取消、失焦提交；
+- 走官方接口：`ctx.sessions.retain(id)` → `await ready` → `binding.session.rename(title)` → `release()`，只追加一条标题事件，列表刷新后 `displayTitle` 自动更新；
+- 单击行仍然是打开会话；为了区分双击，单击有 220ms 延迟。
+
 ## 数据
 
 `parentId` 在 DSH 0.2.2 只对 subagent 子会话有值，所以 fork 血缘由插件在
