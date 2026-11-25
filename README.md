@@ -36,9 +36,10 @@ hover/选中底色比父行窄一截。改为菜单 `padding-left:0` + 行内 `:
 
 ## 重命名标题
 
-- 双击分支行标题（或「已折叠」源行标题）→ 行内输入框；
-- `Enter` 提交、`Esc` 取消、失焦提交；
-- 走官方接口：`ctx.sessions.retain(id)` → `await ready` → `binding.session.rename(title)` → `release()`，只追加一条标题事件，列表刷新后 `displayTitle` 自动更新；
+- 双击分支行标题（或「已折叠」源行标题）→ 打开重命名弹窗；
+- 弹窗按官方对话框度量实现：输入框 44px 高、`.5px` 边框、`--dsw-radius-lg` 圆角、14px/22px 字号，按钮与遮罩都用 `--dsw-alias-*` 令牌；
+- `Enter` 提交、`Esc` / 点遮罩取消；
+- 提交走官方接口：`ctx.sessions.retain(id)` → `await ready` → `binding.session.rename(title)` → `release()`，只追加一条标题事件，列表刷新后 `displayTitle` 自动更新；
 - 单击行仍然是打开会话；为了区分双击，单击有 220ms 延迟。
 
 ## 数据

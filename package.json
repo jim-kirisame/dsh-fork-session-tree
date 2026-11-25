@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-tree-lite",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "private": true,
   "type": "module",
   "description": "Inline branch menu for the DeepSeek Harness left Session list: our own overlay wiring plus the styles and row shape from our own patch set. No right panel, no vendored upstream modules, no session-log writes.",
