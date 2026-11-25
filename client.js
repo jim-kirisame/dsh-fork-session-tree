@@ -1,5 +1,5 @@
 /**
- * Browser half of dsh-session-tree-lite: the inline branch menu in the left
+ * Browser half of dsh-session-fork-tree: the inline branch menu in the left
  * Session list, and nothing else.
  *
  * The visual language is the previous @robiteame/dsh-client-ui-session-tree
@@ -12,7 +12,7 @@
  */
 
 window.__ModuleLoader__.load({
-  id: 'dsh-session-tree-lite',
+  id: 'dsh-session-fork-tree',
   factory(require) {
     const React = require('react')
     const { createPortal } = require('react-dom')
@@ -20,14 +20,14 @@ window.__ModuleLoader__.load({
     const h = React.createElement
 
     /** localStorage key holding the recorded fork edges. */
-    const LINEAGE_KEY = 'dsh-session-tree-lite/lineage/v1'
+    const LINEAGE_KEY = 'dsh-session-fork-tree/lineage/v1'
     /** Idempotence stash for the wrapped native fork. */
-    const FORK_STASH = Symbol.for('dsh-session-tree-lite/original-fork')
-    const PROTO_STASH = Symbol.for('dsh-session-tree-lite/prototype-fork')
+    const FORK_STASH = Symbol.for('dsh-session-fork-tree/original-fork')
+    const PROTO_STASH = Symbol.for('dsh-session-fork-tree/prototype-fork')
     /** Non-zero while this plugin itself is calling fork (never recorded). */
     let ownForkInFlight = 0
     /** Stylesheet identity in the document head. */
-    const STYLE_ID = '@dsh-session-tree-lite/inline-menu.css'
+    const STYLE_ID = '@dsh-session-fork-tree/inline-menu.css'
 
     /** Class names of the upstream inline menu. */
     const CLS = {
@@ -66,7 +66,7 @@ window.__ModuleLoader__.load({
     /** Install the upstream stylesheet once per document. */
     function installStyles() {
       if (typeof document === 'undefined') return
-      if (document.querySelector('style[data-dsh-session-tree-lite-css="' + STYLE_ID + '"]') !== null) return
+      if (document.querySelector('style[data-dsh-session-fork-tree-css="' + STYLE_ID + '"]') !== null) return
       const tag = document.createElement('style')
       tag.dataset.dshSessionTreeLiteCss = STYLE_ID
       tag.textContent = CSS
@@ -981,7 +981,7 @@ window.__ModuleLoader__.load({
         ctx.effect(() => installLineageSync(), 'session-tree-lite: lineage sync')
         ctx.effect(() => installForkRecorder(ctx), 'session-tree-lite: fork recorder')
         try {
-          window.__dshSessionTreeLite = {
+          window.__dshSessionForkTree = {
             lineage: () => Object.fromEntries(readLineage()),
             revision: () => lineageRevision,
             forkWrapped: () => Object.prototype.hasOwnProperty.call(ctx.sessions, FORK_STASH),
@@ -1018,14 +1018,14 @@ window.__ModuleLoader__.load({
 
         ctx.slots.inject('sidebar.session.row.trailing', () => ctx.slots.register({
           name: 'sidebar.session.row.trailing',
-          id: 'dsh-session-tree-lite',
+          id: 'dsh-session-fork-tree',
           order: 50,
           inject: injected,
         }, SessionRowSeat))
 
         ctx.slots.inject('shell.overlay', () => ctx.slots.register({
           name: 'shell.overlay',
-          id: 'dsh-session-tree-lite-branches',
+          id: 'dsh-session-fork-tree-branches',
           order: 12,
           inject: injected,
         }, BranchOverlay))

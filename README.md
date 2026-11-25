@@ -1,4 +1,4 @@
-# dsh-session-tree-lite
+# dsh-session-fork-tree
 
 DeepSeek Harness 左侧会话列表里的**内联分支菜单**：fork 出来的会话挂回来源会话下面。
 
@@ -45,7 +45,7 @@ hover/选中底色比父行窄一截。改为菜单 `padding-left:0` + 行内 `:
 
 `parentId` 在 DSH 0.2.2 只对 subagent 子会话有值，所以 fork 血缘由插件在
 `ctx.sessions.fork` 成功回调里记录（仅当调用带 `atSeq`，即真正的分支；clone 不记），
-存本 origin 的 localStorage（`dsh-session-tree-lite/lineage/v1`）。不写会话日志。
+存本 origin 的 localStorage（`dsh-session-fork-tree/lineage/v1`）。不写会话日志。
 
 早期换用上游实现时记录在 `session-tree.forkLineage.v1` 的边会在启动时一次性导入。
 

@@ -1,6 +1,6 @@
-# dsh-session-tree-lite：只读会话树（右侧栏 tab）。
-# 只读 Harness 的会话目录（ctx.sessions.list），不向任何会话日志追加事件，
+# dsh-session-fork-tree：左侧会话列表内的 fork 分支树。
+# 只读 Harness 的会话目录（ctx.sessions.list）与官方 fork 入口；不向任何会话日志写入，
 # 不改写模型可见上下文，不注册工具或命令。
 - insert:
-    - id: dsh-session-tree-lite
-      name: 'dsh-session-tree-lite'
+    - id: dsh-session-fork-tree
+      name: 'dsh-session-fork-tree'
