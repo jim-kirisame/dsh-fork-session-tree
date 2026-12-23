@@ -45,7 +45,7 @@ window.__ModuleLoader__.load({
     }
 
     /** Upstream stylesheet, copied verbatim. */
-    const CSS = "/* Inline /fork menus portal immediately after their native Session row. The\n   host is layout-transparent so the menu participates directly in the native\n   session-list flow instead of creating a separate dock. */\n.dsh-tree_host {\n  display: contents;\n}\n\n.dsh-tree_menu {\n  margin: 0;\n  padding: 2px 3px 6px 18px;\n  list-style: none;\n}\n\n/* One branch row: connector cells carry both the tree rails and the depth\n   indentation, so indentation never exists without its connector line. */\n.dsh-tree_row {\n  display: flex;\n  align-items: stretch;\n  width: 100%;\n  min-width: 0;\n  min-height: 36px;\n  margin: 0;\n  border-radius: 7px;\n  color: inherit;\n  list-style: none;\n}\n.dsh-tree_row:hover { background: var(--dsw-alias-interactive-bg-hover); }\n.dsh-tree_rowCurrent {\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent);\n  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dsw-alias-state-business-primary) 34%, transparent);\n}\n\n.dsh-tree_cell {\n  position: relative;\n  flex: none;\n  width: 14px;\n}\n/* Vertical rail segment: an ancestor level whose siblings continue below. */\n.dsh-tree_cellRail::before {\n  content: '';\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 6px;\n  border-left: 1px solid var(--dsw-alias-border-l3, var(--dsw-alias-border-l2));\n}\n/* Elbow into this row: drops from the parent above, then turns to the node.\n   The last child stops the rail at the turn; older siblings rail on. */\n.dsh-tree_cellElbow::before {\n  content: '';\n  position: absolute;\n  top: 0;\n  bottom: 50%;\n  left: 6px;\n  border-left: 1px solid var(--dsw-alias-border-l3, var(--dsw-alias-border-l2));\n}\n.dsh-tree_cellElbow:not(.dsh-tree_cellElbowLast)::before { bottom: 0; }\n.dsh-tree_cellElbow::after {\n  content: '';\n  position: absolute;\n  top: 50%;\n  left: 6px;\n  width: 8px;\n  border-top: 1px solid var(--dsw-alias-border-l3, var(--dsw-alias-border-l2));\n}\n.dsh-tree_expander,\n.dsh-tree_expanderPlaceholder {\n  align-self: center;\n  flex: none;\n  width: 18px;\n  height: 18px;\n  padding: 0;\n  border: 0;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n}\n.dsh-tree_expander {\n  display: grid;\n  place-items: center;\n  cursor: pointer;\n}\n.dsh-tree_expander svg {\n  width: 10px;\n  height: 10px;\n  transition: transform .16s ease;\n}\n.dsh-tree_expander[aria-expanded='true'] svg { transform: rotate(90deg); }\n.dsh-tree_expander:hover { background: var(--dsw-alias-interactive-bg-hover); }\n.dsh-tree_expander:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: -2px; }\n\n.dsh-tree_select {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  justify-content: center;\n  gap: 1px;\n  min-width: 0;\n  padding: 4px;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n.dsh-tree_select:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: -2px; }\n.dsh-tree_select:disabled { cursor: wait; opacity: .6; }\n\n.dsh-tree_forkBadge {\n  flex: none;\n  color: var(--dsw-alias-state-business-primary);\n  font-size: 10px;\n  line-height: 14px;\n}\n.dsh-tree_branchChip {\n  flex: none;\n  overflow: hidden;\n  max-width: 96px;\n  padding: 0 4px;\n  border-radius: 3px;\n  font-size: 10px;\n  line-height: 14px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.dsh-tree_branchChip {\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 14%, transparent);\n  color: var(--dsw-alias-state-business-primary);\n}\n.dsh-tree_runningDot {\n  flex: none;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--dsw-alias-state-business-primary);\n  animation: branch-menu-pulse 1.4s ease-in-out infinite;\n}\n@keyframes branch-menu-pulse {\n  0%, 100% { opacity: .35; }\n  50% { opacity: 1; }\n}\n.dsh-tree_summary {\n  display: block;\n  overflow: hidden;\n  min-width: 0;\n  width: 100%;\n  color: var(--dsw-alias-label-primary);\n  font-size: 12px;\n  line-height: 17px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .dsh-tree_expander svg { transition: none; }\n  .dsh-tree_runningDot { animation: none; }\n}\n\n.dsh-tree_chipSlot{display:inline-flex;align-items:center;flex:none;margin-inline-start:auto;padding-inline-start:6px}\n.dsh-tree_inlineChip{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:4px;flex:none;padding:1px 6px;border-radius:999px;font:inherit;font-size:11px;line-height:16px;color:var(--dsw-alias-label-secondary,#8a8a8a);background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.12));cursor:pointer;-webkit-user-select:none;user-select:none}\n.dsh-tree_inlineChip:hover{color:var(--dsw-alias-label-primary,#3c3c3c)}\n.dsh-tree_inlineChip svg{width:10px;height:10px;transition:transform .12s ease}\n.dsh-tree_inlineChip[aria-expanded=\"true\"] svg{transform:rotate(90deg)}\n.dsh-tree_row{min-height:32px;border-radius:var(--dsw-radius-md)}\n.dsh-tree_row .dsh-tree_select{flex-direction:row;align-items:center;justify-content:flex-start;gap:0;height:32px;padding:0 8px 0 4px}\n/* Native rows keep 6px between the stamp and the trailing control (the chip\n   wrapper padding) minus the stamp 1px overlap. A row that ends in the fold chip\n   therefore takes 4px less trailing padding, so the stamp lands on the same x as\n   the native row. */\n.dsh-tree_row .dsh-tree_select.dsh-tree_selectTrailing{padding-inline-end:4px}\n.dsh-tree_row .dsh-tree_rowToggle{align-self:center;margin-inline:2px 8px}\n.dsh-tree_gutterSpinner{position:absolute;top:50%;left:0;transform:translateY(-50%);color:var(--dsw-alias-label-tertiary)}\n.dsh-tree_row .dsh-tree_summary{flex:1 1 auto;width:auto;min-width:0;margin:0 4px 0 4px;font-size:14px;line-height:20px;color:var(--dsw-alias-label-primary)}\n.dsh-tree_rowCurrent{background:var(--dsw-alias-interactive-bg-hover);box-shadow:none}\n.dsh-tree_row .dsh-tree_branchChip{flex:none;margin-inline-start:6px;font-size:10px;line-height:16px}\n.dsh-tree_spinnerMotion{transform-origin:center;animation:dsh-tree-state-spin 1.5s linear infinite}\n.dsh-tree_spinnerTrack,.dsh-tree_spinnerArc{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}\n.dsh-tree_spinnerTrack{opacity:.25}\n.dsh-tree_spinnerArc{stroke-dasharray:12 150;animation:dsh-tree-state-dash 1.5s ease-in-out infinite}\n@keyframes dsh-tree-state-spin{to{transform:rotate(360deg)}}\n@keyframes dsh-tree-state-dash{0%{stroke-dasharray:12 150;stroke-dashoffset:0}50%{stroke-dasharray:24 150;stroke-dashoffset:-6}100%{stroke-dasharray:12 150;stroke-dashoffset:0}}\n@media (prefers-reduced-motion:reduce){.dsh-tree_spinnerMotion,.dsh-tree_spinnerArc{animation:none}.dsh-tree_spinnerArc{stroke-dasharray:18 150;stroke-dashoffset:-3}}\n/* Layout: the menu adds no padding; rows copy the native pill geometry (a\n   transparent inline border + background-clip: padding-box) so the fill lines\n   up with a native row without measuring anything. */\n.dsh-tree_menu{padding:0;margin:0;--dsh-tree-row-gap:4px}\n.dsh-tree_menu > .dsh-tree_row{box-sizing:border-box !important;border-inline:var(--dsh-sidebar-paint-inset,3px) solid transparent !important;background-clip:padding-box !important;margin-inline:0 !important}\n.dsh-tree_row::before{content:'';flex:none;width:15px}\n/* One uniform row gap, the same above the first child and between siblings. */\n.dsh-tree_menu .dsh-tree_row{margin-block:var(--dsh-tree-row-gap)}\n/* Connectors only extend upward into the gap above their own row, so adjacent\n   segments meet end to end and never overlap. */\n.dsh-tree_cellRail::before{top:calc(-1 * var(--dsh-tree-row-gap));bottom:0}\n.dsh-tree_cellElbow::before{top:calc(-1 * var(--dsh-tree-row-gap));bottom:50%}\n.dsh-tree_cellElbow:not(.dsh-tree_cellElbowLast)::before{bottom:0}\n.dsh-tree_liteSeat{display:none}\n.dsh-tree_foldHint{margin-inline-start:6px;padding:0 4px;border-radius:3px;font-size:10px;line-height:14px;color:var(--dsw-alias-label-tertiary);background:var(--dsw-alias-interactive-bg-hover)}\n.dsh-tree_rowDetached .dsh-tree_summary{color:var(--dsw-alias-label-secondary)}\n.dsh-tree_renameInput{flex:1 1 auto;min-width:0;margin:0 4px;padding:0 2px;border:0;border-bottom:1px solid var(--dsw-alias-state-business-primary);background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:14px;line-height:20px;outline:none}\n/* Resting timestamp: the native row's .time metric (10px/16px, tertiary) so an\n   inline row reads exactly like an official one. Sits between the title and the\n   fold toggle; the toggle keeps its own 8px trailing margin. */\n.dsh-tree_time{flex:none;margin-inline-start:6px;margin-inline-end:-1px;color:var(--dsw-alias-label-tertiary);font-size:10px;line-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums}\n/* Fork action in the stamp slot: the native row swaps its resting stamp for the\n   row actions on hover, so the branch row swaps the stamp for one icon button\n   with the same 24px box / tertiary color / 14px glyph as the official action. */\n.dsh-tree_forkButton{display:none;align-self:center;flex:none;place-items:center;width:24px;height:24px;margin-inline:2px;padding:0;border:0;border-radius:var(--dsw-radius-xs);background:transparent;color:var(--dsw-alias-label-tertiary);cursor:pointer}\n.dsh-tree_forkButton svg{width:14px;height:14px}\n.dsh-tree_forkButton:hover{color:var(--dsw-alias-label-primary)}\n.dsh-tree_forkButton:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary);outline-offset:-2px}\n.dsh-tree_row:hover .dsh-tree_forkButton{display:grid}\n.dsh-tree_row:hover .dsh-tree_time{display:none}\nhtml[data-input-modality=\"keyboard\"] .dsh-tree_row:focus-within .dsh-tree_forkButton{display:grid}\nhtml[data-input-modality=\"keyboard\"] .dsh-tree_row:focus-within .dsh-tree_time{display:none}\n@media (hover:none){.dsh-tree_forkButton{display:grid}.dsh-tree_time{display:none}}";
+    const CSS = "/* Inline /fork menus portal immediately after their native Session row. The\n   host is layout-transparent so the menu participates directly in the native\n   session-list flow instead of creating a separate dock. */\n.dsh-tree_host {\n  display: contents;\n}\n\n.dsh-tree_menu {\n  margin: 0;\n  padding: 2px 3px 6px 18px;\n  list-style: none;\n}\n\n/* One branch row: connector cells carry both the tree rails and the depth\n   indentation, so indentation never exists without its connector line. */\n.dsh-tree_row {\n  display: flex;\n  align-items: stretch;\n  width: 100%;\n  min-width: 0;\n  min-height: 36px;\n  margin: 0;\n  border-radius: 7px;\n  color: inherit;\n  list-style: none;\n}\n.dsh-tree_row:hover { background: var(--dsw-alias-interactive-bg-hover); }\n.dsh-tree_rowCurrent {\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent);\n  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dsw-alias-state-business-primary) 34%, transparent);\n}\n\n.dsh-tree_cell {\n  position: relative;\n  flex: none;\n  width: 14px;\n}\n/* Vertical rail segment: an ancestor level whose siblings continue below. */\n.dsh-tree_cellRail::before {\n  content: '';\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 6px;\n  border-left: 1px solid var(--dsw-alias-border-l3, var(--dsw-alias-border-l2));\n}\n/* Elbow into this row: drops from the parent above, then turns to the node.\n   The last child stops the rail at the turn; older siblings rail on. */\n.dsh-tree_cellElbow::before {\n  content: '';\n  position: absolute;\n  top: 0;\n  bottom: 50%;\n  left: 6px;\n  border-left: 1px solid var(--dsw-alias-border-l3, var(--dsw-alias-border-l2));\n}\n.dsh-tree_cellElbow:not(.dsh-tree_cellElbowLast)::before { bottom: 0; }\n.dsh-tree_cellElbow::after {\n  content: '';\n  position: absolute;\n  top: 50%;\n  left: 6px;\n  width: 8px;\n  border-top: 1px solid var(--dsw-alias-border-l3, var(--dsw-alias-border-l2));\n}\n.dsh-tree_expander,\n.dsh-tree_expanderPlaceholder {\n  align-self: center;\n  flex: none;\n  width: 18px;\n  height: 18px;\n  padding: 0;\n  border: 0;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n}\n.dsh-tree_expander {\n  display: grid;\n  place-items: center;\n  cursor: pointer;\n}\n.dsh-tree_expander svg {\n  width: 10px;\n  height: 10px;\n  transition: transform .16s ease;\n}\n.dsh-tree_expander[aria-expanded='true'] svg { transform: rotate(90deg); }\n.dsh-tree_expander:hover { background: var(--dsw-alias-interactive-bg-hover); }\n.dsh-tree_expander:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: -2px; }\n\n.dsh-tree_select {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  justify-content: center;\n  gap: 1px;\n  min-width: 0;\n  padding: 4px;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n.dsh-tree_select:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: -2px; }\n.dsh-tree_select:disabled { cursor: wait; opacity: .6; }\n\n.dsh-tree_forkBadge {\n  flex: none;\n  color: var(--dsw-alias-state-business-primary);\n  font-size: 10px;\n  line-height: 14px;\n}\n.dsh-tree_branchChip {\n  flex: none;\n  overflow: hidden;\n  max-width: 96px;\n  padding: 0 4px;\n  border-radius: 3px;\n  font-size: 10px;\n  line-height: 14px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.dsh-tree_branchChip {\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 14%, transparent);\n  color: var(--dsw-alias-state-business-primary);\n}\n.dsh-tree_runningDot {\n  flex: none;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--dsw-alias-state-business-primary);\n  animation: branch-menu-pulse 1.4s ease-in-out infinite;\n}\n@keyframes branch-menu-pulse {\n  0%, 100% { opacity: .35; }\n  50% { opacity: 1; }\n}\n.dsh-tree_summary {\n  display: block;\n  overflow: hidden;\n  min-width: 0;\n  width: 100%;\n  color: var(--dsw-alias-label-primary);\n  font-size: 12px;\n  line-height: 17px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .dsh-tree_expander svg { transition: none; }\n  .dsh-tree_runningDot { animation: none; }\n}\n\n.dsh-tree_chipSlot{display:inline-flex;align-items:center;flex:none;margin-inline-start:auto;padding-inline-start:6px}\n.dsh-tree_inlineChip{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:4px;flex:none;padding:1px 6px;border-radius:999px;font:inherit;font-size:11px;line-height:16px;color:var(--dsw-alias-label-secondary,#8a8a8a);background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.12));cursor:pointer;-webkit-user-select:none;user-select:none}\n.dsh-tree_inlineChip:hover{color:var(--dsw-alias-label-primary,#3c3c3c)}\n.dsh-tree_inlineChip svg{width:10px;height:10px;transition:transform .12s ease}\n.dsh-tree_inlineChip[aria-expanded=\"true\"] svg{transform:rotate(90deg)}\n.dsh-tree_row{min-height:32px;border-radius:var(--dsw-radius-md)}\n.dsh-tree_row .dsh-tree_select{flex-direction:row;align-items:center;justify-content:flex-start;gap:0;height:32px;padding:0 8px 0 4px}\n/* Native rows keep 6px between the stamp and the trailing control (the chip\n   wrapper padding) minus the stamp 1px overlap. A row that ends in the fold chip\n   therefore takes 4px less trailing padding, so the stamp lands on the same x as\n   the native row. */\n.dsh-tree_row .dsh-tree_select.dsh-tree_selectTrailing{padding-inline-end:4px}\n.dsh-tree_row .dsh-tree_rowToggle{align-self:center;margin-inline:2px 8px}\n.dsh-tree_gutterSpinner{position:absolute;top:50%;left:0;transform:translateY(-50%);color:var(--dsw-alias-label-tertiary)}\n/* Node status markers: the tree node carries the same vocabulary as the native\n   leading cell - a warning dot while the Session waits on the user, the\n   ongoing spinner while it runs, a success dot for an unread completion, and a\n   pulsing count badge while only its direct subagents run. */\n.dsh-tree_statusDot{position:absolute;top:50%;left:1px;width:10px;height:10px;transform:translateY(-50%);border-radius:50%;color:var(--dsw-alias-state-idle-primary)}\n.dsh-tree_statusDot::after{content:'';position:absolute;inset:20%;border-radius:50%;background:currentColor}\n.dsh-tree_statusDot[data-state=\"warning\"]{color:var(--dsw-alias-state-warn-primary)}\n.dsh-tree_statusDot[data-state=\"done\"]{color:var(--dsw-alias-state-success-primary)}\n.dsh-tree_subagentBadge{position:absolute;top:50%;left:1px;display:grid;place-items:center;width:12px;height:12px;transform:translateY(-50%);border-radius:50%;background:var(--dsw-alias-state-business-primary);color:var(--dsw-alias-label-primary-foreground,#fff);font-size:8px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;animation:dsh-tree-badge-pulse 1.6s ease-in-out infinite}\n@keyframes dsh-tree-badge-pulse{0%,100%{opacity:.5}50%{opacity:1}}\n.dsh-tree_row .dsh-tree_summary{flex:1 1 auto;width:auto;min-width:0;margin:0 4px 0 4px;font-size:14px;line-height:20px;color:var(--dsw-alias-label-primary)}\n.dsh-tree_rowCurrent{background:var(--dsw-alias-interactive-bg-hover);box-shadow:none}\n.dsh-tree_row .dsh-tree_branchChip{flex:none;margin-inline-start:6px;font-size:10px;line-height:16px}\n.dsh-tree_spinnerMotion{transform-origin:center;animation:dsh-tree-state-spin 1.5s linear infinite}\n.dsh-tree_spinnerTrack,.dsh-tree_spinnerArc{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}\n.dsh-tree_spinnerTrack{opacity:.25}\n.dsh-tree_spinnerArc{stroke-dasharray:12 150;animation:dsh-tree-state-dash 1.5s ease-in-out infinite}\n@keyframes dsh-tree-state-spin{to{transform:rotate(360deg)}}\n@keyframes dsh-tree-state-dash{0%{stroke-dasharray:12 150;stroke-dashoffset:0}50%{stroke-dasharray:24 150;stroke-dashoffset:-6}100%{stroke-dasharray:12 150;stroke-dashoffset:0}}\n@media (prefers-reduced-motion:reduce){.dsh-tree_spinnerMotion,.dsh-tree_spinnerArc{animation:none}.dsh-tree_spinnerArc{stroke-dasharray:18 150;stroke-dashoffset:-3}.dsh-tree_subagentBadge{animation:none}}\n/* Layout: the menu adds no padding; rows copy the native pill geometry (a\n   transparent inline border + background-clip: padding-box) so the fill lines\n   up with a native row without measuring anything. */\n.dsh-tree_menu{padding:0;margin:0;--dsh-tree-row-gap:4px}\n.dsh-tree_menu > .dsh-tree_row{box-sizing:border-box !important;border-inline:var(--dsh-sidebar-paint-inset,3px) solid transparent !important;background-clip:padding-box !important;margin-inline:0 !important}\n.dsh-tree_row::before{content:'';flex:none;width:15px}\n/* One uniform row gap, the same above the first child and between siblings. */\n.dsh-tree_menu .dsh-tree_row{margin-block:var(--dsh-tree-row-gap)}\n/* Connectors only extend upward into the gap above their own row, so adjacent\n   segments meet end to end and never overlap. */\n.dsh-tree_cellRail::before{top:calc(-1 * var(--dsh-tree-row-gap));bottom:0}\n.dsh-tree_cellElbow::before{top:calc(-1 * var(--dsh-tree-row-gap));bottom:50%}\n.dsh-tree_cellElbow:not(.dsh-tree_cellElbowLast)::before{bottom:0}\n.dsh-tree_liteSeat{display:none}\n.dsh-tree_foldHint{margin-inline-start:6px;padding:0 4px;border-radius:3px;font-size:10px;line-height:14px;color:var(--dsw-alias-label-tertiary);background:var(--dsw-alias-interactive-bg-hover)}\n.dsh-tree_rowDetached .dsh-tree_summary{color:var(--dsw-alias-label-secondary)}\n.dsh-tree_renameInput{flex:1 1 auto;min-width:0;margin:0 4px;padding:0 2px;border:0;border-bottom:1px solid var(--dsw-alias-state-business-primary);background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:14px;line-height:20px;outline:none}\n/* Resting timestamp: the native row's .time metric (10px/16px, tertiary) so an\n   inline row reads exactly like an official one. Sits between the title and the\n   fold toggle; the toggle keeps its own 8px trailing margin. */\n.dsh-tree_time{flex:none;margin-inline-start:6px;margin-inline-end:-1px;color:var(--dsw-alias-label-tertiary);font-size:10px;line-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums}\n/* Fork action in the stamp slot: the native row swaps its resting stamp for the\n   row actions on hover, so the branch row swaps the stamp for one icon button\n   with the same 24px box / tertiary color / 14px glyph as the official action. */\n.dsh-tree_forkButton{display:none;align-self:center;flex:none;place-items:center;width:24px;height:24px;margin-inline:2px;padding:0;border:0;border-radius:var(--dsw-radius-xs);background:transparent;color:var(--dsw-alias-label-tertiary);cursor:pointer}\n.dsh-tree_forkButton svg{width:14px;height:14px}\n.dsh-tree_forkButton:hover{color:var(--dsw-alias-label-primary)}\n.dsh-tree_forkButton:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary);outline-offset:-2px}\n.dsh-tree_row:hover .dsh-tree_forkButton{display:grid}\n.dsh-tree_row:hover .dsh-tree_time{display:none}\nhtml[data-input-modality=\"keyboard\"] .dsh-tree_row:focus-within .dsh-tree_forkButton{display:grid}\nhtml[data-input-modality=\"keyboard\"] .dsh-tree_row:focus-within .dsh-tree_time{display:none}\n@media (hover:none){.dsh-tree_forkButton{display:grid}.dsh-tree_time{display:none}}";
 
     /** Copy for the interactive labels. */
     const COPY = {
@@ -94,6 +94,33 @@ window.__ModuleLoader__.load({
     const NO_IDS = []
     /** Stable empty archive set. */
     const EMPTY_ARCHIVED = new Set()
+    /** Stable empty Session-status snapshot, used until the status hook exists. */
+    const EMPTY_STATUSES = new Map()
+    /** Pending-interaction wording, copied from the official zh dictionary. */
+    const PENDING_LABELS = { approval: '等待审批', 'plan-review': '计划待审', question: '等待回答' }
+    const PENDING_COMPACT = { approval: '待审批', 'plan-review': '计划待审', question: '待回答' }
+    /** Workspace-dictionary keys behind each pending kind, both wordings. */
+    const PENDING_TEXT_KEYS = {
+      approval: 'status.waitingApproval',
+      'plan-review': 'status.planReview',
+      question: 'status.waitingAnswer',
+    }
+    const PENDING_COMPACT_KEYS = {
+      approval: 'status.compact.approval',
+      'plan-review': 'status.compact.planReview',
+      question: 'status.compact.answer',
+    }
+    /**
+     * Status wording used until the workspace dictionary answers, and whenever a
+     * key is missing. Values are thunks so a language switch re-reads them.
+     */
+    const STATUS_FALLBACK = {
+      running: () => '进行中',
+      completed: () => '已完成',
+      pending: (kind) => PENDING_LABELS[kind] ?? PENDING_LABELS.approval,
+      compact: (kind) => PENDING_COMPACT[kind] ?? PENDING_COMPACT.approval,
+      subagents: (n) => n + ' 个子智能体运行中',
+    }
     /** One-shot geometry report, so a mismatch can be diagnosed from the console. */
     let geometryLogged = false
     /** Store fallbacks for a missing injected store. */
@@ -109,13 +136,20 @@ window.__ModuleLoader__.load({
     const EMPTY_WORKSPACE_SNAPSHOT = () => EMPTY_WORKSPACE_STATE
 
     /** Install the upstream stylesheet once per document. */
+    /**
+     * Install the upstream stylesheet once per document, and keep an already
+     * installed tag in sync: a hot-reloaded plugin keeps the old <style> element,
+     * so a rule added by a new build would otherwise never reach the page.
+     */
     function installStyles() {
       if (typeof document === 'undefined') return
-      if (document.querySelector('style[data-dsh-session-fork-tree-css="' + STYLE_ID + '"]') !== null) return
-      const tag = document.createElement('style')
-      tag.dataset.dshSessionTreeLiteCss = STYLE_ID
-      tag.textContent = CSS
-      document.head.appendChild(tag)
+      let tag = document.querySelector('style[data-dsh-session-fork-tree-css="' + STYLE_ID + '"]')
+      if (tag === null) {
+        tag = document.createElement('style')
+        tag.dataset.dshSessionTreeLiteCss = STYLE_ID
+        document.head.appendChild(tag)
+      }
+      if (tag.textContent !== CSS) tag.textContent = CSS
     }
 
     // ---------------------------------------------------------------------
@@ -359,6 +393,72 @@ window.__ModuleLoader__.load({
       }
     }
 
+    /**
+     * Pending interaction the native row surfaces, or undefined. Unknown kinds stay
+     * invisible, exactly like the native row's masked switch.
+     * @param status - one Session's status entry.
+     * @returns the kind, or undefined.
+     */
+    function pendingKindOf(status) {
+      const kind = status?.pendingInteraction?.kind
+      return kind === 'approval' || kind === 'plan-review' || kind === 'question' ? kind : undefined
+    }
+
+    /**
+     * Direct subagents running right now, counted the way the native row counts
+     * them: the parent Session's own projection lists its children, and each
+     * child's live status wins over the catalog flag.
+     * @param state - catalog snapshot (it carries `projectionsBySession`).
+     * @param statuses - live Session-status map, when the hook is available.
+     * @param sessionId - parent Session.
+     * @returns the running-subagent count.
+     */
+    function runningSubagentCount(state, statuses, sessionId) {
+      const catalog = state?.projectionsBySession?.[sessionId]?.values?.subagentCatalog
+      if (!Array.isArray(catalog) || catalog.length === 0) return 0
+      const byId = state?.byId ?? {}
+      const live = statuses !== undefined && typeof statuses.get === 'function' ? statuses : undefined
+      let count = 0
+      for (const child of catalog) {
+        const id = typeof child?.id === 'string' ? child.id : ''
+        if (id === '') continue
+        const running = live === undefined ? byId[id]?.running : live.get(id)?.running ?? byId[id]?.running
+        if (running === true) count += 1
+      }
+      return count
+    }
+
+    /**
+     * Marker one tree row draws on its node. Priority follows the native row:
+     * pending interaction, then the Session's own run, then running subagents,
+     * then an unread completion. An idle row draws nothing, because the native row
+     * renders its leading seat instead of a dot.
+     * @param state - catalog snapshot.
+     * @param statuses - live Session-status map.
+     * @param row - forest row.
+     * @param status - that Session's status entry.
+     * @param labels - localized status wording (the `STATUS_FALLBACK` shape).
+     * @returns the marker phase, running-subagent count, pending kind, and label.
+     */
+    function rowMarker(state, statuses, row, status, labels) {
+      const wording = labels ?? STATUS_FALLBACK
+      const running = (status?.running ?? row.running) === true
+      const pending = pendingKindOf(status)
+      const subagents = runningSubagentCount(state, statuses, row.id)
+      const completed = status?.completionUnread === true
+      const phase = pending !== undefined ? 'warning'
+        : running ? 'ongoing'
+          : subagents > 0 ? 'subagents'
+            : completed ? 'done'
+              : undefined
+      let label = ''
+      if (phase === 'warning') label = wording.pending(pending)
+      else if (phase === 'ongoing') label = subagents > 0 ? wording.running() + ' · ' + wording.subagents(subagents) : wording.running()
+      else if (phase === 'subagents') label = wording.subagents(subagents)
+      else if (phase === 'done') label = wording.completed()
+      return { phase, subagents, pending, label }
+    }
+
     /** Build roots/children/rows from the catalog plus the recorded lineage. */
     function buildForest(state, lineage) {
       const byId = state?.byId ?? {}
@@ -479,18 +579,50 @@ window.__ModuleLoader__.load({
     }
 
     /** Running marker drawn on the row's tree node, as upstream draws it. */
-    function GutterSpinner() {
+    function GutterSpinner(props) {
+      const label = typeof props?.label === 'string' ? props.label : ''
+      const named = label !== ''
       return h('svg', {
         className: 'dsh-tree_gutterSpinner',
         'data-state': 'ongoing',
         width: 12,
         height: 12,
         viewBox: '0 0 24 24',
-        'aria-hidden': 'true',
+        role: named ? 'img' : undefined,
+        'aria-label': named ? label : undefined,
+        'aria-hidden': named ? undefined : 'true',
         children: h('g', { className: 'dsh-tree_spinnerMotion' },
           h('circle', { className: 'dsh-tree_spinnerTrack', cx: 12, cy: 12, r: 9.5 }),
           h('circle', { className: 'dsh-tree_spinnerArc', cx: 12, cy: 12, r: 9.5 })),
       })
+    }
+
+    /**
+     * Marker on the tree node, sharing the native leading cell's vocabulary: the
+     * ongoing spinner, a warning dot while the Session waits on the user, a
+     * success dot for an unread completion, and a pulsing count badge while only
+     * direct subagents run.
+     */
+    function StatusMarker(props) {
+      const { phase, count, label } = props
+      if (phase === undefined) return null
+      if (phase === 'ongoing') return h(GutterSpinner, { label })
+      if (phase === 'warning' || phase === 'done') {
+        return h('span', {
+          className: 'dsh-tree_statusDot',
+          'data-state': phase === 'warning' ? 'warning' : 'done',
+          role: 'img',
+          'aria-label': label,
+          title: label,
+        })
+      }
+      return h('span', {
+        className: 'dsh-tree_subagentBadge',
+        'data-state': 'subagents',
+        role: 'img',
+        'aria-label': label,
+        title: label,
+      }, count > 9 ? '9+' : String(count))
     }
 
     /** Seat in the native row's trailing icon list: publishes the row element. */
@@ -545,6 +677,15 @@ window.__ModuleLoader__.load({
       const time = root.updatedAt > 0 && typeof props.timeText === 'function'
         ? props.timeText(root.updatedAt, props.now)
         : ''
+      /* The detached header stands in for the source Session's own row, so it
+         carries the same node marker and the same pending label. */
+      const status = props.statuses !== undefined && typeof props.statuses.get === 'function'
+        ? props.statuses.get(root.id)
+        : undefined
+      const marker = rowMarker(props.state, props.statuses, root, status, props.labels)
+      const trailing = marker.pending === undefined
+        ? time
+        : (props.labels ?? STATUS_FALLBACK).compact(marker.pending)
       const commit = () => {
         const next = draft.trim()
         setEditing(false)
@@ -558,8 +699,7 @@ window.__ModuleLoader__.load({
       },
         h('span', {
           className: [CLS.cell, CLS.cellElbow, CLS.cellElbowLast].filter(Boolean).join(' '),
-          'aria-hidden': 'true',
-        }),
+        }, h(StatusMarker, { phase: marker.phase, count: marker.subagents, label: marker.label })),
         h('button', {
           type: 'button',
           className: CLS.select,
@@ -595,7 +735,10 @@ window.__ModuleLoader__.load({
               },
             })
             : h('span', { className: CLS.summary }, root.title),
-          time === '' ? null : h('span', { className: CLS.time }, time),
+          trailing === '' ? null : h('span', {
+            className: CLS.time,
+            'data-session-tree-status': marker.pending,
+          }, trailing),
           h('span', { className: 'dsh-tree_foldHint' }, '已折叠')))
     }
 
@@ -611,6 +754,15 @@ window.__ModuleLoader__.load({
       const time = row.updatedAt > 0 && typeof props.timeText === 'function'
         ? props.timeText(row.updatedAt, props.now)
         : ''
+      /* Live state on the node, plus the native row's rule for the trailing cell:
+         a pending interaction replaces the stamp with its compact label. */
+      const status = props.statuses !== undefined && typeof props.statuses.get === 'function'
+        ? props.statuses.get(row.id)
+        : undefined
+      const marker = rowMarker(props.state, props.statuses, row, status, props.labels)
+      const trailing = marker.pending === undefined
+        ? time
+        : (props.labels ?? STATUS_FALLBACK).compact(marker.pending)
       const beginEdit = () => {
         window.clearTimeout(clickTimer.current)
         setDraft(row.title)
@@ -634,8 +786,7 @@ window.__ModuleLoader__.load({
         })),
         h('span', {
           className: [CLS.cell, CLS.cellElbow, isLast ? CLS.cellElbowLast : undefined].filter(Boolean).join(' '),
-          'aria-hidden': 'true',
-        }, row.running ? h(GutterSpinner) : null),
+        }, h(StatusMarker, { phase: marker.phase, count: marker.subagents, label: marker.label })),
         h('button', {
           type: 'button',
           className: childCount > 0 ? CLS.select + ' dsh-tree_selectTrailing' : CLS.select,
@@ -678,7 +829,10 @@ window.__ModuleLoader__.load({
             })
             : h('span', { className: CLS.summary }, row.title),
           row.branch === undefined ? null : h('span', { className: CLS.branchChip }, row.branch),
-          editing || time === '' ? null : h('span', { className: CLS.time }, time)),
+          editing || trailing === '' ? null : h('span', {
+            className: CLS.time,
+            'data-session-tree-status': marker.pending,
+          }, trailing)),
         h('button', {
           type: 'button',
           className: 'dsh-tree_forkButton',
@@ -734,6 +888,9 @@ window.__ModuleLoader__.load({
           now: props.now,
           timeText: props.timeText,
           onFork: props.onFork,
+          state: props.state,
+          statuses: props.statuses,
+          labels: props.labels,
         }))
         if (kids.length > 0 && !collapsedIds.has(row.id)) {
           out.push(...branchRows(row.id, forest, [...railContinues, !isLast], depth + 1, props))
@@ -830,6 +987,13 @@ window.__ModuleLoader__.load({
       const subscribeLocale = typeof localeStore?.subscribe === 'function' ? localeStore.subscribe : NOOP_SUBSCRIBE
       const getLocaleSnapshot = typeof localeStore?.getSnapshot === 'function' ? localeStore.getSnapshot : EMPTY_LOCALE_SNAPSHOT
       useSyncExternalStore(subscribeLocale, getLocaleSnapshot, getLocaleSnapshot)
+      // Live Session status: running, pending interaction, unread completion. The
+      // hook ships with the slot's standard props; `props` never changes identity
+      // here, so this conditional hook call is stable for the component's lifetime.
+      // Without it the catalog's own `running` flag still drives the spinner.
+      const useSessionStatus = props.useSessionStatus
+      const statuses = typeof useSessionStatus === 'function' ? useSessionStatus((value) => value) : EMPTY_STATUSES
+      const statusText = props.statusText ?? STATUS_FALLBACK
       const forest = useMemo(() => buildForest(state, readLineage()), [state, lineageRev])
       const currentId = useMemo(() => currentSessionId(state), [state])
       const archived = useMemo(() => {
@@ -1047,7 +1211,17 @@ window.__ModuleLoader__.load({
         if (root === undefined || collapsedIds.has(rootId) || pruned.has(rootId)) continue
         const detached = detachedRoots.current.has(rootId)
         const header = detached
-          ? h(DetachedHeader, { key: 'source', root, onOpen: props.openSession, onRename: props.onRename, now, timeText: props.timeText })
+          ? h(DetachedHeader, {
+            key: 'source',
+            root,
+            onOpen: props.openSession,
+            onRename: props.onRename,
+            now,
+            timeText: props.timeText,
+            state,
+            statuses,
+            labels: statusText,
+          })
           : null
         portals.push(createPortal(h('ul', {
           className: CLS.menu,
@@ -1063,6 +1237,9 @@ window.__ModuleLoader__.load({
           now,
           timeText: props.timeText,
           onFork: props.onFork,
+          state,
+          statuses,
+          labels: statusText,
         })), host, 'rows:' + rootId))
       }
       if (portals.length === 0) return null
@@ -1176,6 +1353,15 @@ window.__ModuleLoader__.load({
           },
         }
 
+        /** Read one workspace-dictionary string, or undefined when it is missing. */
+        const workspaceText = (key, params) => {
+          const locale = ctx.get('locale')
+          const t = locale !== undefined && typeof locale.bind === 'function' ? locale.bind('workspace') : undefined
+          if (typeof t !== 'function') return undefined
+          const text = t(key, params)
+          return typeof text === 'string' && text !== '' && text !== key ? text : undefined
+        }
+
         /**
          * Last-modified stamp in the native row's own vocabulary. The workspace
          * dictionary owns `time.*` for every shipped language, so inline rows read
@@ -1184,12 +1370,23 @@ window.__ModuleLoader__.load({
          */
         const timeText = (updatedAt, now) => {
           const bucket = relativeBucket(updatedAt, now)
-          const locale = ctx.get('locale')
-          const t = locale !== undefined && typeof locale.bind === 'function' ? locale.bind('workspace') : undefined
-          if (typeof t !== 'function') return TIME_FALLBACK[bucket.unit](bucket.n)
           const key = bucket.unit === 'now' ? 'time.now' : 'time.' + bucket.unit
-          const text = t(key, bucket)
-          return typeof text === 'string' && text !== '' && text !== key ? text : TIME_FALLBACK[bucket.unit](bucket.n)
+          return workspaceText(key, bucket) ?? TIME_FALLBACK[bucket.unit](bucket.n)
+        }
+
+        /**
+         * Session-status wording from the same workspace dictionary the native rows
+         * use. Every entry re-reads the locale, so a language switch relabels the
+         * markers on the next render. A missing key falls back to the zh wording
+         * instead of leaking an i18n key.
+         */
+        const statusText = {
+          running: () => workspaceText('status.running') ?? STATUS_FALLBACK.running(),
+          completed: () => workspaceText('status.completed') ?? STATUS_FALLBACK.completed(),
+          pending: (kind) => workspaceText(PENDING_TEXT_KEYS[kind]) ?? STATUS_FALLBACK.pending(kind),
+          compact: (kind) => workspaceText(PENDING_COMPACT_KEYS[kind]) ?? STATUS_FALLBACK.compact(kind),
+          subagents: (n) => workspaceText(n === 1 ? 'status.subagentsRunning.one' : 'status.subagentsRunning.other', { n })
+            ?? STATUS_FALLBACK.subagents(n),
         }
 
         /**
@@ -1209,7 +1406,7 @@ window.__ModuleLoader__.load({
           return true
         }
 
-        const injected = () => ({ store, archiveStore, localeStore, timeText, openSession, onRename: renameSession, onFork: forkSession })
+        const injected = () => ({ store, archiveStore, localeStore, timeText, statusText, openSession, onRename: renameSession, onFork: forkSession })
 
         // Tabs recorded by earlier builds of this plugin can survive in the saved
         // layout after the panel was removed. Close them so the right sidebar no
@@ -1260,10 +1457,12 @@ window.__ModuleLoader__.load({
         try {
           window.__dshSessionForkTree = {
             /** Build marker: compare with package.json after a plugin reload. */
-            build: '0.13.0',
+            build: '0.14.0',
             lineage: () => Object.fromEntries(readLineage()),
             revision: () => lineageRevision,
             forkWrapped: () => Object.prototype.hasOwnProperty.call(ctx.sessions, FORK_STASH),
+            /** Running direct subagents as the catalog sees them (status hook excluded). */
+            subagents: (sessionId) => runningSubagentCount(store.getSnapshot(), undefined, sessionId),
             frozen: () => Object.isFrozen(ctx.sessions),
             patched: () => Object.prototype.hasOwnProperty.call(ctx.sessions, FORK_STASH) && ctx.sessions.fork !== undefined,
             dom: (sessionId) => {
